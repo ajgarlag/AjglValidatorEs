@@ -16,7 +16,7 @@ jobs:
 
         strategy:
             matrix:
-                php: ['8.2', '8.3', '8.4', '8.5']
+                php: ['8.2', '8.3', '8.4', '8.5', '8.6']
                 symfony: ['6.4.*', '7.4.*', '8.1.*', '8.2.*']
                 dependency-versions: ['highest']
                 composer-stable: ['1']
@@ -74,7 +74,7 @@ jobs:
             -   name: set up php
                 uses: shivammathur/setup-php@v2
                 with:
-                    php-version: '8.5'
+                    php-version: '8.6'
                     tools: composer
 
             -   name: install composer dependencies
