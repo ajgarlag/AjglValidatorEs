@@ -17,7 +17,7 @@ jobs:
         strategy:
             matrix:
                 php: ['8.2', '8.3', '8.4', '8.5']
-                symfony: ['6.4.*', '7.4.*', '8.0.*', '8.1.*']
+                symfony: ['6.4.*', '7.4.*', '8.1.*']
                 dependency-versions: ['highest']
                 composer-stable: ['1']
                 experimental: [false]
@@ -33,16 +33,12 @@ jobs:
                         experimental: true
                 exclude:
                     -   php: '8.2'
-                        symfony: '8.0.*'
-                    -   php: '8.2'
                         symfony: '8.1.*'
-                    -   php: '8.3'
-                        symfony: '8.0.*'
                     -   php: '8.3'
                         symfony: '8.1.*'
         steps:
             -   name: checkout
-                uses: actions/checkout@v6
+                uses: actions/checkout@v7
 
             -   name: set up php
                 uses: shivammathur/setup-php@v2
@@ -69,24 +65,20 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             -   name: checkout
-                uses: actions/checkout@v6
+                uses: actions/checkout@v7
 
             -   name: set up php
                 uses: shivammathur/setup-php@v2
                 with:
-                    php-version: 8.5
-                    tools: composer, flex
-
-            -   name: enable Symfony Flex plugin
-                run: composer global config --no-interaction allow-plugins.symfony/flex true
+                    php-version: '8.5'
+                    tools: composer
 
             -   name: install composer dependencies
                 env:
-                    SYMFONY_REQUIRE: ${{ matrix.symfony }}
-                    COMPOSER_PREFER_STABLE: ${{ matrix.composer-stable }}
+                    COMPOSER_PREFER_STABLE: '1'
                 uses: ramsey/composer-install@v4
                 with:
-                    dependency-versions: ${{ matrix.dependency-versions }}
+                    dependency-versions: 'highest'
 
             -   name: run static analysis
                 run: vendor/bin/phpstan --ansi
@@ -96,24 +88,20 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             -   name: checkout
-                uses: actions/checkout@v6
+                uses: actions/checkout@v7
 
             -   name: set up php
                 uses: shivammathur/setup-php@v2
                 with:
-                    php-version: 8.5
-                    tools: composer, flex
-
-            -   name: enable Symfony Flex plugin
-                run: composer global config --no-interaction allow-plugins.symfony/flex true
+                    php-version: '8.5'
+                    tools: composer
 
             -   name: install composer dependencies
                 env:
-                    SYMFONY_REQUIRE: ${{ matrix.symfony }}
-                    COMPOSER_PREFER_STABLE: ${{ matrix.composer-stable }}
+                    COMPOSER_PREFER_STABLE: '1'
                 uses: ramsey/composer-install@v4
                 with:
-                    dependency-versions: ${{ matrix.dependency-versions }}
+                    dependency-versions: 'highest'
 
             -   name: check coding standards
                 run: vendor/bin/php-cs-fixer fix --dry-run --diff --ansi
@@ -123,24 +111,20 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             -   name: checkout
-                uses: actions/checkout@v6
+                uses: actions/checkout@v7
 
             -   name: set up php
                 uses: shivammathur/setup-php@v2
                 with:
-                    php-version: 8.5
-                    tools: composer, flex
-
-            -   name: enable Symfony Flex plugin
-                run: composer global config --no-interaction allow-plugins.symfony/flex true
+                    php-version: '8.2'
+                    tools: composer
 
             -   name: install composer dependencies
                 env:
-                    SYMFONY_REQUIRE: ${{ matrix.symfony }}
-                    COMPOSER_PREFER_STABLE: ${{ matrix.composer-stable }}
+                    COMPOSER_PREFER_STABLE: '1'
                 uses: ramsey/composer-install@v4
                 with:
-                    dependency-versions: ${{ matrix.dependency-versions }}
+                    dependency-versions: 'lowest'
 
             -   name: check automated refactorings
                 run: vendor/bin/rector --dry-run --ansi
