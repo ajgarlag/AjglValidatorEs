@@ -17,7 +17,7 @@ jobs:
         strategy:
             matrix:
                 php: ['8.2', '8.3', '8.4', '8.5']
-                symfony: ['6.4.*', '7.4.*', '8.1.*']
+                symfony: ['6.4.*', '7.4.*', '8.1.*', '8.2.*']
                 dependency-versions: ['highest']
                 composer-stable: ['1']
                 experimental: [false]
@@ -27,7 +27,7 @@ jobs:
                         dependency-versions: 'lowest'
                         experimental: false
                     -   php: 'latest'
-                        symfony: '8.2.*'
+                        symfony: '8.3.*'
                         dependency-versions: 'highest'
                         composer-stable: '0'
                         experimental: true
@@ -36,6 +36,10 @@ jobs:
                         symfony: '8.1.*'
                     -   php: '8.3'
                         symfony: '8.1.*'
+                    -   php: '8.2'
+                        symfony: '8.2.*'
+                    -   php: '8.3'
+                        symfony: '8.2.*'
         steps:
             -   name: checkout
                 uses: actions/checkout@v7
