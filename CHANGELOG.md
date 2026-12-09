@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Add Symfony 8.2 support
+
+### Removed
+
+- Remove Symfony 8.0 support
+
 ## [0.2.0] - 2026-09-14
 
 ### Removed
